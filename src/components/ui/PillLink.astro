@@ -1,0 +1,45 @@
+---
+// Wide pill-shaped call-to-action link with an arrow, as in the footer of the inspiration site.
+import { t, type Locale } from '../../i18n/translate';
+
+interface Props {
+  href: string;
+  locale: Locale;
+  external?: boolean;
+}
+
+const { href, locale, external = false } = Astro.props;
+const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<a class="pill" href={href} {...externalAttrs}>
+  <span class="pill__arrow" aria-hidden="true">{t(locale, 'arrow')}</span>
+  <slot />
+  {external && <span class="sr-only">({t(locale, 'external')})</span>}
+</a>
+
+<style>
+  .pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    inline-size: 100%;
+    min-block-size: 4.5rem;
+    padding-inline: var(--space-5);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .pill:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+</style>

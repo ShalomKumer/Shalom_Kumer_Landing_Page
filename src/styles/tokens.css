@@ -18,10 +18,19 @@
   --color-warning-bg: #fff3c4;
   --color-error: #b3261e;
   --color-info: #1f3fff;
-  --color-whatsapp: #0b7a4b; /* white on it 5.4:1 */
+  --color-whatsapp: #25d366; /* official WhatsApp green */
+  --color-whatsapp-ring: #075e54; /* 7.3:1 on the page background */
+
+  /* Footer theme: a dark band, as in the inspiration site */
+  --footer-bg: #111111;
+  --footer-ink: #fafaf7; /* 18.1:1 on --footer-bg */
+  --footer-muted: #c4c4bd; /* 10.8:1 */
+  --footer-line: #3f3f3b;
+  --footer-accent: #9aa8ff; /* 8.5:1 */
 
   /* Typography */
   --font-sans: 'Heebo Variable', system-ui, 'Segoe UI', Arial, sans-serif;
+  --weight-light: 300;
   --weight-regular: 400;
   --weight-bold: 700;
   --weight-black: 900;

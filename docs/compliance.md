@@ -32,7 +32,7 @@ The site is static: no server code, no database, no accounts, no forms, no cooki
 
 | # | Rule | Status | How it is met | How to check | Scheduled |
 |---|------|--------|---------------|--------------|-----------|
-| 14 | Colour contrast | Met | Token pairs calculated: ink 18.1:1, muted 8.5:1, accent 6.2:1, text on accent 6.5:1, warning badge 6.4:1; control edges use the ink colour | Recalculate when `tokens.css` colours change | - |
+| 14 | Colour contrast | Met | Token pairs calculated: ink 18.1:1, muted 8.5:1, accent 6.2:1, text on accent 6.5:1, warning badge 6.4:1; control edges use the ink colour. Dark footer: text 18.1:1, muted 10.8:1, hover accent 8.5:1. Floating WhatsApp button: the white glyph on the official green is 1.98:1 (a brand mark, exempt as a logo), so the button has a dark-green ring at 7.3:1 and a text label for screen readers; the jump animation is disabled under `prefers-reduced-motion` | Recalculate when `tokens.css` colours change | - |
 | 15 | Alt text and clear labels | Met | Screenshots get "Screenshot of the system <name>"; repeated buttons carry the system name for screen readers | Inspect `ProjectCard.astro`, `ProjectView.astro` | Write specific alt text per real screenshot |
 | 16 | Keyboard operation, focus never lost | Partial | Links and native `<details>` only; visible focus ring; skip link | Tab through each page | Manual screen-reader pass (NVDA) not done yet |
 | 17 | Accessibility statement with coordinator | Partial | `/accessibility/` and `/en/accessibility/`; coordinator details come from `site.ts` placeholders | Open the page | Real contact details (rule 7) |
@@ -54,7 +54,7 @@ The site is static: no server code, no database, no accounts, no forms, no cooki
 
 | # | Rule | Status | How it is met | How to check | Scheduled |
 |---|------|--------|---------------|--------------|-----------|
-| 26 | Open-licence fonts and icons, self-hosted | Met | Heebo (OFL-1.1) bundled from `@fontsource-variable/heebo`; licence in `licenses/`. Four icons (WhatsApp, phone, email, calendar) copied from Tabler Icons (MIT) into `src/assets/icons/`, inlined in the HTML, licence in `licenses/Tabler-Icons-MIT.txt`. The WhatsApp glyph is used only on links to WhatsApp | Network tab: fonts load from `/_astro/` | - |
+| 26 | Open-licence fonts and icons, self-hosted | Met | Heebo (OFL-1.1) bundled from `@fontsource-variable/heebo`; licence in `licenses/`. Four icons (WhatsApp, phone, email, calendar) copied from Tabler Icons (MIT) into `src/assets/icons/`, inlined in the HTML, licence in `licenses/Tabler-Icons-MIT.txt`. The WhatsApp glyph is from Simple Icons (CC0-1.0, licence in `licenses/Simple-Icons-CC0-1.0.txt`) and is used only on links to WhatsApp | Network tab: fonts load from `/_astro/` | - |
 | 27 | Images made by us or licensed | Not yet | No images yet; the favicon is our own | - | Client permission per screenshot before adding it |
 | 28 | Dependency licence allow-list | Met | `scripts/check-licenses.mjs` runs inside `npm run verify`; the only shipped package is the font | `npm run check:licenses` | - |
 | 29 | No copied code or assets | Met | All code written for this project; the inspiration site was used for layout ideas only | - | - |
