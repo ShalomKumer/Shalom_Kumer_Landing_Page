@@ -1,0 +1,29 @@
+---
+// First focusable element on every page: jumps past the header to the content.
+import { t, type Locale } from '../../i18n/translate';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<a class="skip" href="#main">{t(locale, 'skip')}</a>
+
+<style>
+  .skip {
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-start: var(--space-2);
+    z-index: 10;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    translate: 0 -200%;
+  }
+
+  .skip:focus {
+    translate: 0 0;
+  }
+</style>

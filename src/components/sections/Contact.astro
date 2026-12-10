@@ -1,0 +1,57 @@
+---
+// Closing call to action: every configured contact channel as a button.
+import Button from '../ui/Button.astro';
+import { getContactChannels } from '../../lib/contact-links';
+import { t, type Locale } from '../../i18n/translate';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+}
+
+const { locale, title = t(locale, 'contact.title') } = Astro.props;
+const channels = getContactChannels(locale);
+const hasExternal = channels.some((channel) => channel.external);
+---
+
+<section class="section contact" aria-labelledby="contact">
+  <div class="container contact__inner">
+    <h2 class="display" id="contact">{title}</h2>
+    <p class="lead">{t(locale, 'contact.lead')}</p>
+    <ul class="contact__list">
+      {
+        channels.map((channel, index) => (
+          <li>
+            <Button
+              href={channel.href}
+              locale={locale}
+              variant={index === 0 ? 'primary' : 'secondary'}
+              external={channel.external}
+            >
+              {channel.label}
+            </Button>
+          </li>
+        ))
+      }
+    </ul>
+    {hasExternal && <p class="contact__note">{t(locale, 'contact.thirdParty')}</p>}
+  </div>
+</section>
+
+<style>
+  .contact__inner {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .contact__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .contact__note {
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+  }
+</style>

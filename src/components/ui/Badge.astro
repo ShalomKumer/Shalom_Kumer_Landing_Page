@@ -1,0 +1,26 @@
+---
+// Small label for a technology or a status. Tone is also conveyed by the text itself.
+interface Props {
+  tone?: 'neutral' | 'warning';
+}
+
+const { tone = 'neutral' } = Astro.props;
+---
+
+<span class:list={['badge', `badge--${tone}`]}><slot /></span>
+
+<style>
+  .badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    border: var(--border);
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug);
+  }
+
+  .badge--warning {
+    border-color: var(--color-warning);
+    background: var(--color-warning-bg);
+    color: var(--color-warning);
+  }
+</style>

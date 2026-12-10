@@ -1,0 +1,86 @@
+---
+// Work process: numbered steps in columns separated by grid lines.
+import SectionHeading from '../ui/SectionHeading.astro';
+import { processSteps } from '../../data/process';
+import { t, type Locale } from '../../i18n/translate';
+
+interface Props {
+  locale: Locale;
+  number: string;
+}
+
+const { locale, number } = Astro.props;
+const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<section class="section" aria-labelledby="process">
+  <div class="container">
+    <SectionHeading id="process" number={number} title={t(locale, 'process.title')} />
+    <ol class="steps reveal">
+      {
+        processSteps[locale].map((step, index) => (
+          <li class="steps__item">
+            <span class="steps__number" aria-hidden="true">{stepNumber(index)}</span>
+            <h3 class="steps__title">{step.title}</h3>
+            <p class="steps__body">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps {
+    display: grid;
+    border-block-start: var(--border);
+  }
+
+  .steps__item {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding-block: var(--space-5);
+    border-block-end: var(--border);
+  }
+
+  .steps__number {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-black);
+    line-height: 1;
+    color: var(--color-accent);
+  }
+
+  .steps__title {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
+  }
+
+  .steps__body {
+    color: var(--color-ink-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-6);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 0;
+    }
+
+    .steps__item {
+      padding-inline: var(--space-5);
+      border-inline-start: var(--border);
+    }
+
+    .steps__item:first-child {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+  }
+</style>

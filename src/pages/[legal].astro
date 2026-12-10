@@ -1,0 +1,9 @@
+---
+import { legalStaticPaths, type LegalSlug } from '../lib/legal';
+import LegalView from '../views/LegalView.astro';
+
+export const getStaticPaths = legalStaticPaths;
+const slug = Astro.params.legal as LegalSlug;
+---
+
+<LegalView locale="he" slug={slug} />

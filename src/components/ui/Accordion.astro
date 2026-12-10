@@ -1,0 +1,103 @@
+---
+// Numbered accordion built on native <details>, so it works without JavaScript
+// and is operable from the keyboard and by screen readers.
+import type { TextItem } from '../../data/services';
+
+interface Props {
+  items: TextItem[];
+}
+
+const { items } = Astro.props;
+const number = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<div class="accordion">
+  {
+    items.map((item, index) => (
+      <details class="accordion__item">
+        <summary class="accordion__summary">
+          <span class="accordion__number">{number(index)}</span>
+          <span class="accordion__title">{item.title}</span>
+          <span class="accordion__icon" aria-hidden="true" />
+        </summary>
+        <p class="accordion__body">{item.body}</p>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .accordion {
+    border-block-end: var(--border);
+  }
+
+  .accordion__item {
+    border-block-start: var(--border);
+  }
+
+  .accordion__summary {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+    cursor: pointer;
+    list-style: none;
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-snug);
+  }
+
+  .accordion__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .accordion__summary:hover .accordion__title {
+    color: var(--color-accent);
+  }
+
+  .accordion__number {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-regular);
+    color: var(--color-ink-muted);
+  }
+
+  /* Plus sign that becomes a minus when the item is open. */
+  .accordion__icon {
+    position: relative;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  .accordion__icon::before,
+  .accordion__icon::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline: 0;
+    block-size: 2px;
+    background: currentColor;
+    transition: rotate var(--dur-fast) var(--ease-out);
+  }
+
+  .accordion__icon::after {
+    rotate: 90deg;
+  }
+
+  .accordion__item[open] .accordion__icon::after {
+    rotate: 0deg;
+  }
+
+  .accordion__body {
+    max-inline-size: var(--measure);
+    padding-block-end: var(--space-5);
+    color: var(--color-ink-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .accordion__icon::before,
+    .accordion__icon::after {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+// One legal page (privacy, terms, cookies, accessibility) in one language.
+import { render } from 'astro:content';
+import Badge from '../components/ui/Badge.astro';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { mailUrl, telUrl } from '../lib/contact-links';
+import { getLegalPage, type LegalSlug } from '../lib/legal';
+import { t, type Locale } from '../i18n/translate';
+
+interface Props {
+  locale: Locale;
+  slug: LegalSlug;
+}
+
+const { locale, slug } = Astro.props;
+const page = await getLegalPage(locale, slug);
+const { Content } = await render(page);
+const updated = page.data.updated.toLocaleDateString(locale === 'he' ? 'he-IL' : 'en-GB');
+---
+
+<BaseLayout locale={locale} title={page.data.title} description={page.data.description}>
+  <article class="container legal">
+    <header class="legal__header">
+      <h1 class="legal__title">{page.data.title}</h1>
+      <p class="legal__meta">{t(locale, 'legal.updated')}: {updated}</p>
+      {site.draft && <Badge tone="warning">{t(locale, 'legal.draft')}</Badge>}
+    </header>
+    <div class="prose">
+      <Content />
+      <h2>{t(locale, 'legal.contact')}</h2>
+      <p>
+        {site.name[locale]} · <a href={mailUrl(site.contact.email)}>{site.contact.email}</a> ·
+        <a href={telUrl(site.contact.phone)} dir="ltr">{site.contact.phoneDisplay}</a>
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-7) var(--space-8);
+  }
+
+  .legal__header {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+  }
+
+  .legal__title {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-black);
+    line-height: var(--leading-snug);
+  }
+
+  .legal__meta {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+</style>

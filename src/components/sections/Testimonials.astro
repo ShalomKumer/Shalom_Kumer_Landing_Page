@@ -1,0 +1,63 @@
+---
+// Client testimonials. Rendered by the page only when real testimonials exist.
+import SectionHeading from '../ui/SectionHeading.astro';
+import type { Testimonial } from '../../data/testimonials';
+import { t, type Locale } from '../../i18n/translate';
+
+interface Props {
+  locale: Locale;
+  number: string;
+  items: Testimonial[];
+}
+
+const { locale, number, items } = Astro.props;
+---
+
+<section class="section" aria-labelledby="testimonials">
+  <div class="container">
+    <SectionHeading id="testimonials" number={number} title={t(locale, 'testimonials.title')} />
+    <ul class="quotes reveal">
+      {
+        items.map((item) => (
+          <li class="quotes__item">
+            <figure>
+              <blockquote class="quotes__text">{item.quote}</blockquote>
+              <figcaption class="quotes__author">
+                {item.author} · {item.role}
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .quotes {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .quotes__item {
+    padding-block-start: var(--space-5);
+    border-block-start: var(--border-strong);
+  }
+
+  .quotes__text {
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+
+  .quotes__author {
+    margin-block-start: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  @media (min-width: 64rem) {
+    .quotes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

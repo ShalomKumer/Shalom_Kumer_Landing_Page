@@ -1,0 +1,70 @@
+---
+// Link styled as a button. Variants: primary (one per view), secondary, tertiary.
+import { t, type Locale } from '../../i18n/translate';
+
+interface Props {
+  href: string;
+  locale: Locale;
+  variant?: 'primary' | 'secondary' | 'tertiary';
+  external?: boolean;
+}
+
+const { href, locale, variant = 'primary', external = false } = Astro.props;
+const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<a class:list={['button', `button--${variant}`]} href={href} {...externalAttrs}>
+  <slot />
+  {external && <span class="sr-only">({t(locale, 'external')})</span>}
+</a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-block-size: var(--control-height);
+    padding-inline: var(--space-5);
+    border: var(--border-strong);
+    border-radius: var(--radius);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .button--primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .button--primary:hover,
+  .button--secondary:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .button--secondary {
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  .button--tertiary {
+    min-block-size: auto;
+    padding-inline: 0;
+    border: 0;
+    text-decoration: underline;
+  }
+
+  .button--tertiary:hover {
+    color: var(--color-accent);
+  }
+
+  .button:active {
+    translate: 0 1px;
+  }
+</style>

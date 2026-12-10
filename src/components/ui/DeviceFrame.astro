@@ -1,0 +1,55 @@
+---
+// Laptop-style frame around a screenshot or video. Shows a neutral
+// placeholder with a caption when no media is passed in the slot.
+interface Props {
+  emptyLabel: string;
+}
+
+const { emptyLabel } = Astro.props;
+const hasMedia = Astro.slots.has('default');
+---
+
+<div class="device">
+  <div class="device__screen">
+    {hasMedia ? <slot /> : <p class="device__empty">{emptyLabel}</p>}
+  </div>
+  <div class="device__base" aria-hidden="true"></div>
+</div>
+
+<style>
+  .device {
+    inline-size: 100%;
+  }
+
+  .device__screen {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 0.5rem solid var(--color-ink);
+    border-radius: var(--radius-frame) var(--radius-frame) 0 0;
+    background: var(--color-surface);
+  }
+
+  .device__screen :global(img),
+  .device__screen :global(video) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .device__empty {
+    padding: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    text-align: center;
+  }
+
+  .device__base {
+    block-size: 0.625rem;
+    margin-inline: -4%;
+    border-radius: 0 0 var(--radius-frame) var(--radius-frame);
+    background: var(--color-ink);
+  }
+</style>

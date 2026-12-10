@@ -1,0 +1,36 @@
+---
+// Section title with its running number, as in an editorial layout.
+interface Props {
+  id: string;
+  number: string;
+  title: string;
+}
+
+const { id, number, title } = Astro.props;
+---
+
+<header class="heading">
+  <span class="heading__number" aria-hidden="true">{number}</span>
+  <h2 class="heading__title" id={id}>{title}</h2>
+</header>
+
+<style>
+  .heading {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    margin-block-end: var(--space-7);
+  }
+
+  .heading__number {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .heading__title {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-black);
+    line-height: var(--leading-snug);
+    letter-spacing: -0.01em;
+  }
+</style>

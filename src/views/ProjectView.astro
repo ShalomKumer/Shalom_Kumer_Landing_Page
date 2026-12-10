@@ -1,0 +1,158 @@
+---
+// Detail page of one system: large framed media, facts, the story, and a contact block.
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Contact from '../components/sections/Contact.astro';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import DeviceFrame from '../components/ui/DeviceFrame.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Project } from '../lib/projects';
+import { localizedPath, t, type Locale } from '../i18n/translate';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+
+const { locale, project } = Astro.props;
+const { title, summary, cover, video, demoUrl, role, year, client, stack, sample } = project.entry.data;
+const { Content } = await render(project.entry);
+const alt = `${t(locale, 'project.screenshotAlt')} ${title}`;
+const facts = [
+  { label: t(locale, 'project.role'), value: role },
+  { label: t(locale, 'project.client'), value: client },
+  { label: t(locale, 'project.year'), value: year },
+].filter((fact) => fact.value);
+---
+
+<BaseLayout locale={locale} title={title} description={summary}>
+  <article class="container project">
+    <a class="project__back" href={`${localizedPath(locale)}#projects`}>{t(locale, 'project.back')}</a>
+    <header class="project__header">
+      {sample && <Badge tone="warning">{t(locale, 'projects.sample')}</Badge>}
+      <h1 class="display">{title}</h1>
+      <p class="lead">{summary}</p>
+      {
+        demoUrl && (
+          <Button href={demoUrl} locale={locale} external>
+            {t(locale, 'projects.demo')}
+          </Button>
+        )
+      }
+    </header>
+
+    <div class="project__media">
+      {
+        video ? (
+          <DeviceFrame emptyLabel={t(locale, 'project.noMedia')}>
+            <video controls preload="none" playsinline aria-label={t(locale, 'project.videoLabel')} src={video} />
+          </DeviceFrame>
+        ) : cover ? (
+          <DeviceFrame emptyLabel={t(locale, 'project.noMedia')}>
+            <Image src={cover} alt={alt} widths={[640, 1024, 1600]} sizes="(min-width: 64rem) 70vw, 92vw" loading="eager" />
+          </DeviceFrame>
+        ) : (
+          <DeviceFrame emptyLabel={t(locale, 'project.noMedia')} />
+        )
+      }
+    </div>
+
+    <div class="project__body">
+      <dl class="project__facts">
+        {
+          facts.map((fact) => (
+            <div class="project__fact">
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))
+        }
+        {
+          stack.length > 0 && (
+            <div class="project__fact">
+              <dt>{t(locale, 'project.stack')}</dt>
+              <dd class="project__stack">
+                {stack.map((item) => (
+                  <Badge>{item}</Badge>
+                ))}
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+  <Contact locale={locale} title={t(locale, 'project.cta')} />
+</BaseLayout>
+
+<style>
+  .project {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .project__back {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--control-height);
+    font-size: var(--text-sm);
+  }
+
+  .project__back:hover {
+    color: var(--color-accent);
+  }
+
+  .project__header {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+
+  .project__media {
+    inline-size: min(100%, 64rem);
+    margin-inline: auto;
+  }
+
+  .project__body {
+    display: grid;
+    gap: var(--space-7);
+    padding-block-start: var(--space-7);
+    border-block-start: var(--border);
+  }
+
+  .project__facts {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+  }
+
+  .project__fact dt {
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+  }
+
+  .project__fact dd {
+    font-weight: var(--weight-bold);
+  }
+
+  .project__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-start: var(--space-1);
+    font-weight: var(--weight-regular);
+  }
+
+  @media (min-width: 64rem) {
+    .project__body {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+      gap: var(--space-8);
+    }
+  }
+</style>
