@@ -15,7 +15,7 @@ The site is static: no server code, no database, no accounts, no forms, no cooki
 | 4 | Collect only needed data | Met | Nothing is collected or stored | Same as rule 2 | - |
 | 5 | Delete-account button | N/A | No accounts | - | - |
 | 6 | Tracking and third-party embeds checked | Met | No embeds; fonts self-hosted; WhatsApp and calendar are plain links, disclosed beside the buttons | Network tab on page load | Re-check when videos are added (self-host, no YouTube embed) |
-| 7 | Real business details before launch | Gap | `src/data/site.ts` holds placeholders; `draft: true` shows a banner and sets `noindex` | `grep PLACEHOLDER src/data/site.ts` | Blocker for launch |
+| 7 | Real business details before launch | Partial | Real name, phone, WhatsApp and email in `src/data/site.ts`. No registered business exists, so the footer shows the personal name only and no address is published; `draft: true` keeps the banner and `noindex` | Read `src/data/site.ts` | Owner to ask a lawyer or accountant whether offering these services requires registering a business and what must appear on the site; then update `business` and turn `draft` off |
 | 8 | Minimum age | N/A | No accounts or age-restricted content | - | - |
 
 ## Honesty
@@ -67,5 +67,7 @@ The site is static: no server code, no database, no accounts, no forms, no cooki
 
 ## Not done yet (outside the iron rules)
 
+- Domain `shalom-kumer-landing-page.com` is registered at Cloudflare (2026-12-10) but not connected to a deployment yet.
+- Domain `shalom-kumer-landing-page.com` is registered at Cloudflare (2026-12-10) but not connected to a deployment yet.
 - `SITE_URL` is unset, so canonical URLs, absolute `hreflang` links and a sitemap are not emitted.
 - No Open Graph preview image.

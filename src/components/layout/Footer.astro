@@ -15,8 +15,11 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="container footer__inner">
     <p class="footer__business">
-      © {year}
-      {site.business.legalName[locale]} · {site.business.address[locale]} · {t(locale, 'footer.rights')}
+      {
+        [`© ${year}`, site.business.legalName[locale],site.business.address?.[locale], t(locale, 'footer.rights')]
+          .filter(Boolean)
+          .join(' · ')
+      }
     </p>
     <nav aria-label={t(locale, 'footer.legal')}>
       <ul class="footer__list">
