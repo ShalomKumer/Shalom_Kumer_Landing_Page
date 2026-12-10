@@ -1,0 +1,105 @@
+---
+// Round WhatsApp button fixed to the bottom corner of every page, in the official
+// WhatsApp green with the white glyph. It is hidden for the first two seconds, then
+// pops in and jumps a few times to draw attention. Visitors who prefer reduced motion
+// get the same two-second delay but no movement. CSS only, so it works without scripts.
+// Renders nothing when no WhatsApp number is configured.
+import Icon from './Icon.astro';
+import { getContactChannels } from '../../lib/contact-links';
+import { t, type Locale } from '../../i18n/translate';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const channel = getContactChannels(locale).find((item) => item.id === 'whatsapp');
+---
+
+{
+  channel && (
+    <a class="floating" href={channel.href} target="_blank" rel="noopener noreferrer">
+      <Icon name="whatsapp" />
+      <span class="sr-only">
+        {channel.label} ({t(locale, 'external')})
+      </span>
+    </a>
+  )
+}
+
+<style>
+  .floating {
+    position: fixed;
+    inset-block-end: var(--space-4);
+    inset-inline-start: var(--space-4);
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    inline-size: 4rem;
+    block-size: 4rem;
+    border: 2px solid var(--color-whatsapp-ring);
+    border-radius: 50%;
+    background: var(--color-whatsapp);
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.3);
+    color: #ffffff;
+    transition: scale var(--dur-fast) var(--ease-out);
+    /* "backwards" fill: hidden during the 2s delay, then the normal (visible) style applies. */
+    animation: show-late 0.01s linear 2s backwards;
+  }
+
+  @keyframes show-late {
+    from {
+      visibility: hidden;
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      scale: 0.3;
+      visibility: hidden;
+    }
+  }
+
+  .floating:hover {
+    scale: 1.08;
+  }
+
+  .floating :global(svg) {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+  }
+
+  @keyframes jump {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    25% {
+      translate: 0 -1.5rem;
+    }
+    45% {
+      translate: 0 0;
+    }
+    62% {
+      translate: 0 -0.75rem;
+    }
+    80% {
+      translate: 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .floating {
+      animation:
+        pop-in 0.5s var(--ease-out) 2s backwards,
+        jump 1.2s var(--ease-out) 2.6s 3;
+    }
+  }
+
+  @media print {
+    .floating {
+      display: none;
+    }
+  }
+</style>

@@ -2,7 +2,6 @@
 // Detail page of one system: large framed media, facts, the story, and a contact block.
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
-import Contact from '../components/sections/Contact.astro';
 import Badge from '../components/ui/Badge.astro';
 import Button from '../components/ui/Button.astro';
 import DeviceFrame from '../components/ui/DeviceFrame.astro';
@@ -26,7 +25,7 @@ const facts = [
 ].filter((fact) => fact.value);
 ---
 
-<BaseLayout locale={locale} title={title} description={summary}>
+<BaseLayout locale={locale} title={title} description={summary} contactTitle={t(locale, 'project.cta')}>
   <article class="container project">
     <a class="project__back" href={`${localizedPath(locale)}#projects`}>{t(locale, 'project.back')}</a>
     <header class="project__header">
@@ -86,7 +85,6 @@ const facts = [
       </div>
     </div>
   </article>
-  <Contact locale={locale} title={t(locale, 'project.cta')} />
 </BaseLayout>
 
 <style>

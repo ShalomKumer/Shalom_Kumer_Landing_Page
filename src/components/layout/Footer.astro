@@ -1,59 +1,169 @@
 ---
-// Site footer: business details and links to the legal pages.
+// Contact footer, a dark band on every page (layout follows the inspiration site):
+// big light heading, phone and email with icons, dotted rule, legal links and round
+// contact buttons on one side; lead text and the main call-to-action on the other.
+// The heading carries id="contact" so the header's "Contact" link lands here.
+import Icon from '../ui/Icon.astro';
+import IconLink from '../ui/IconLink.astro';
+import PillLink from '../ui/PillLink.astro';
 import { site } from '../../data/site';
+import { getContactChannels, mailUrl, telUrl } from '../../lib/contact-links';
 import { legalSlugs } from '../../lib/legal';
 import { localizedPath, t, type Locale, type TranslationKey } from '../../i18n/translate';
 
 interface Props {
   locale: Locale;
+  title?: string;
 }
 
-const { locale } = Astro.props;
+const { locale, title = t(locale, 'contact.title') } = Astro.props;
+const { phone, phoneDisplay, email } = site.contact;
+const channels = getContactChannels(locale);
+const pills = channels.filter((channel) => channel.id === 'whatsapp' || channel.id === 'calendar');
 const year = new Date().getFullYear();
+const rights = [`© ${year}`, site.business.legalName[locale], site.business.address?.[locale], t(locale, 'footer.rights')]
+  .filter(Boolean)
+  .join(' · ');
 ---
 
-<footer class="footer">
-  <div class="container footer__inner">
-    <p class="footer__business">
-      {
-        [`© ${year}`, site.business.legalName[locale],site.business.address?.[locale], t(locale, 'footer.rights')]
-          .filter(Boolean)
-          .join(' · ')
-      }
-    </p>
-    <nav aria-label={t(locale, 'footer.legal')}>
-      <ul class="footer__list">
+<footer class="footer" aria-labelledby="contact">
+  <div class="container footer__frame">
+    <div class="footer__main">
+      <h2 class="footer__title" id="contact">{title}</h2>
+      <ul class="footer__details">
         {
-          legalSlugs.map((slug) => (
+          phone && (
             <li>
-              <a class="footer__link" href={localizedPath(locale, slug)}>
-                {t(locale, `footer.${slug}` as TranslationKey)}
+              <a class="footer__detail" href={telUrl(phone)}>
+                <span dir="ltr">{phoneDisplay}</span>
+                <Icon name="phone" />
               </a>
+            </li>
+          )
+        }
+        {
+          email && (
+            <li>
+              <a class="footer__detail" href={mailUrl(email)}>
+                <span dir="ltr">{email}</span>
+                <Icon name="email" />
+              </a>
+            </li>
+          )
+        }
+      </ul>
+      <hr class="footer__rule" />
+      <nav aria-label={t(locale, 'footer.legal')}>
+        <ul class="footer__legal">
+          {
+            legalSlugs.map((slug) => (
+              <li>
+                <a class="footer__link" href={localizedPath(locale, slug)}>
+                  {t(locale, `footer.${slug}` as TranslationKey)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <ul class="footer__icons" aria-label={t(locale, 'footer.channels')}>
+        {
+          channels.map((channel) => (
+            <li>
+              <IconLink href={channel.href} icon={channel.id} label={channel.label} locale={locale} external={channel.external} />
             </li>
           ))
         }
       </ul>
-    </nav>
+    </div>
+
+    <div class="footer__side">
+      <p class="footer__lead">{t(locale, 'contact.lead')}</p>
+      <ul class="footer__pills">
+        {
+          pills.map((channel) => (
+            <li>
+              <PillLink href={channel.href} locale={locale} external={channel.external}>
+                {channel.label}
+              </PillLink>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="footer__small">
+        <p>{t(locale, 'contact.thirdParty')}</p>
+        <p>{rights}</p>
+      </div>
+    </div>
   </div>
 </footer>
 
 <style>
+  /* Dark theme scoped to the footer: components inside read these tokens. */
   .footer {
-    border-block-start: var(--border);
-    font-size: var(--text-sm);
-    color: var(--color-ink-muted);
+    --color-bg: var(--footer-bg);
+    --color-ink: var(--footer-ink);
+    --color-ink-muted: var(--footer-muted);
+    --color-line: var(--footer-line);
+    --color-line-strong: var(--footer-ink);
+    --color-primary: var(--footer-ink);
+    --color-on-primary: var(--footer-bg);
+    --color-accent: var(--footer-accent);
+    --color-on-accent: var(--footer-bg);
+    --focus-ring: 3px solid var(--footer-accent);
+    background: var(--footer-bg);
+    color: var(--footer-ink);
+    /* Extra room at the end so the floating WhatsApp button never covers the last line. */
+    padding-block-end: 4.5rem;
   }
 
-  .footer__inner {
-    display: flex;
-    flex-wrap: wrap;
+  /* Thin grid lines on both sides, like the inspiration site. */
+  .footer__frame {
+    display: grid;
+    border-inline: 1px solid var(--color-line);
+  }
+
+  .footer__main,
+  .footer__side {
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+    padding: var(--space-7) var(--space-5);
+  }
+
+  .footer__title {
+    font-size: clamp(2.75rem, 1.2rem + 5.5vw, 5.75rem);
+    font-weight: var(--weight-light);
+    line-height: var(--leading-tight);
+  }
+
+  .footer__details {
+    display: grid;
+    gap: var(--space-1);
+    margin-block-start: var(--space-5);
+  }
+
+  .footer__detail {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3) var(--space-6);
-    padding-block: var(--space-5);
+    gap: var(--space-3);
+    min-block-size: var(--control-height);
+    font-size: var(--text-lg);
+    text-decoration: none;
   }
 
-  .footer__list {
+  .footer__detail:hover {
+    color: var(--footer-accent);
+  }
+
+  .footer__rule {
+    inline-size: 100%;
+    margin: var(--space-3) 0;
+    border: 0;
+    border-block-start: 1px dashed var(--footer-muted);
+  }
+
+  .footer__legal {
     display: flex;
     flex-wrap: wrap;
     column-gap: var(--space-5);
@@ -63,9 +173,54 @@ const year = new Date().getFullYear();
     display: inline-flex;
     align-items: center;
     min-block-size: var(--control-height);
+    font-size: var(--text-base);
+    text-decoration: none;
   }
 
   .footer__link:hover {
-    color: var(--color-accent);
+    color: var(--footer-accent);
+    text-decoration: underline;
+  }
+
+  .footer__icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-start: var(--space-3);
+  }
+
+  .footer__lead {
+    max-inline-size: 28rem;
+    font-size: var(--text-xl);
+    font-weight: var(--weight-light);
+    line-height: var(--leading-snug);
+  }
+
+  .footer__pills {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .footer__small {
+    display: grid;
+    gap: var(--space-2);
+    margin-block-start: var(--space-6);
+    font-size: var(--text-xs);
+    color: var(--footer-muted);
+  }
+
+  @media (min-width: 64rem) {
+    .footer__frame {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+
+    .footer__main,
+    .footer__side {
+      padding: var(--space-9) var(--space-7);
+    }
+
+    .footer__main {
+      border-inline-end: 1px solid var(--color-line);
+    }
   }
 </style>

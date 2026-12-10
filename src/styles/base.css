@@ -9,6 +9,8 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-block-start: var(--space-8);
+  /* A focused element is never left under the floating WhatsApp button. */
+  scroll-padding-block-end: 5rem;
 }
 
 body {
