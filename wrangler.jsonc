@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers config: serves the built static site from ./dist.
+  // Build: npm run build    Deploy: npx wrangler deploy
+  "name": "shalom-kumer-landing-page",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./dist",
+    // astro.config.mjs uses trailingSlash: 'always'
+    "html_handling": "force-trailing-slash",
+    // serve dist/404.html with a 404 status for unknown URLs
+    "not_found_handling": "404-page"
+  }
+}
