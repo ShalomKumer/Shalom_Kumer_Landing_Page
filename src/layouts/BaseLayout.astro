@@ -43,7 +43,7 @@ const meta = buildPageMeta(Astro.url.pathname, locale, Astro.site);
   </head>
   <body>
     <SkipLink locale={locale} />
-    {site.draft && <DraftBanner locale={locale} />}
+    {site.showDraftBanner && <DraftBanner locale={locale} />}
     <Header locale={locale} />
     <main id="main" tabindex="-1">
       <slot />

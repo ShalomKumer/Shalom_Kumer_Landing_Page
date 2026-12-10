@@ -10,5 +10,6 @@ thin grid lines, square corners, one cobalt accent). Do not change the design la
   `src/i18n`, `src/data` and `src/content`; logic lives in `src/lib`; pages are thin wrappers over `src/views`.
 - All visual values come from `src/styles/tokens.css`. Use logical CSS properties (RTL and LTR).
 - No inline styles or scripts: the CSP in `public/_headers` forbids them.
-- `site.draft` in `src/data/site.ts` stays `true` until every PLACEHOLDER and sample entry is replaced.
+- `site.draft` in `src/data/site.ts` (noindex and the draft note on legal pages) stays `true` until every
+  placeholder and sample entry is replaced. `site.showDraftBanner` only controls the yellow top banner.
 - Git: work on a feature branch, Conventional Commits, no commit or push without the owner's request.

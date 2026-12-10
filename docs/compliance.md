@@ -15,7 +15,7 @@ The site is static: no server code, no database, no accounts, no forms, no cooki
 | 4 | Collect only needed data | Met | Nothing is collected or stored | Same as rule 2 | - |
 | 5 | Delete-account button | N/A | No accounts | - | - |
 | 6 | Tracking and third-party embeds checked | Met | No embeds; fonts self-hosted; WhatsApp and calendar are plain links, disclosed beside the buttons | Network tab on page load | Re-check when videos are added (self-host, no YouTube embed) |
-| 7 | Real business details before launch | Partial | Real name, phone, WhatsApp and email in `src/data/site.ts`. No registered business exists, so the footer shows the personal name only and no address is published; `draft: true` keeps the banner and `noindex` | Read `src/data/site.ts` | Owner to ask a lawyer or accountant whether offering these services requires registering a business and what must appear on the site; then update `business` and turn `draft` off |
+| 7 | Real business details before launch | Partial | Real name, phone, WhatsApp and email in `src/data/site.ts`. No registered business exists, so the footer shows the personal name only and no address is published; `draft: true` keeps `noindex` and the draft note on the legal pages; the yellow banner is hidden (`showDraftBanner: false`) | Read `src/data/site.ts` | Owner to ask a lawyer or accountant whether offering these services requires registering a business and what must appear on the site; then update `business` and turn `draft` off |
 | 8 | Minimum age | N/A | No accounts or age-restricted content | - | - |
 
 ## Honesty
@@ -69,5 +69,5 @@ The site is static: no server code, no database, no accounts, no forms, no cooki
 
 - Deployed on Cloudflare Workers (static assets) at `shalom-kumer-landing-page.com`; the `workers.dev` URLs are disabled.
 - Cloudflare setting to turn on by hand: SSL/TLS, Edge Certificates, Always Use HTTPS (plain `http://` is not redirected yet).
-- No sitemap yet (canonical and `hreflang` URLs now use the production domain by default). Add one before the draft banner and `noindex` are removed.
+- No sitemap yet (canonical and `hreflang` URLs now use the production domain by default). Add one before `noindex` is removed.
 - No Open Graph preview image.
