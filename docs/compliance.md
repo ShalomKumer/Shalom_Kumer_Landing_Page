@@ -67,7 +67,7 @@ The site is static: no server code, no database, no accounts, no forms, no cooki
 
 ## Not done yet (outside the iron rules)
 
-- Domain `shalom-kumer-landing-page.com` is registered at Cloudflare (2026-12-10) but not connected to a deployment yet.
-- Domain `shalom-kumer-landing-page.com` is registered at Cloudflare (2026-12-10) but not connected to a deployment yet.
-- `SITE_URL` is unset, so canonical URLs, absolute `hreflang` links and a sitemap are not emitted.
+- Deployed on Cloudflare Workers (static assets) at `shalom-kumer-landing-page.com`; the `workers.dev` URLs are disabled.
+- Cloudflare setting to turn on by hand: SSL/TLS, Edge Certificates, Always Use HTTPS (plain `http://` is not redirected yet).
+- No sitemap yet (canonical and `hreflang` URLs now use the production domain by default). Add one before the draft banner and `noindex` are removed.
 - No Open Graph preview image.
