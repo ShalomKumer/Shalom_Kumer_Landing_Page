@@ -1,0 +1,25 @@
+---
+// Friendly "not found" page; the host serves it for unknown URLs instead of a system error.
+import Button from '../components/ui/Button.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizedPath, t } from '../i18n/translate';
+
+const locale = 'he';
+---
+
+<BaseLayout locale={locale} title={t(locale, 'notFound.title')}>
+  <section class="container missing">
+    <h1 class="display">{t(locale, 'notFound.title')}</h1>
+    <p class="lead">{t(locale, 'notFound.body')}</p>
+    <Button href={localizedPath(locale)} locale={locale}>{t(locale, 'notFound.home')}</Button>
+  </section>
+</BaseLayout>
+
+<style>
+  .missing {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-5);
+    padding-block: var(--space-9);
+  }
+</style>

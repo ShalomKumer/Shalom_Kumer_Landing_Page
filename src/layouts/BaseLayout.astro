@@ -1,0 +1,53 @@
+---
+// HTML shell shared by every page: metadata, fonts, header, footer.
+import '@fontsource-variable/heebo';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/prose.css';
+import DraftBanner from '../components/layout/DraftBanner.astro';
+import Footer from '../components/layout/Footer.astro';
+import Header from '../components/layout/Header.astro';
+import SkipLink from '../components/layout/SkipLink.astro';
+import { site } from '../data/site';
+import { buildPageMeta } from '../lib/seo';
+import { directions, type Locale } from '../i18n/translate';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+}
+
+const { locale, title, description = site.description[locale] } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name[locale]}` : site.name[locale];
+const meta = buildPageMeta(Astro.url.pathname, locale, Astro.site);
+---
+
+<!doctype html>
+<html lang={locale} dir={directions[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {site.draft && <meta name="robots" content="noindex" />}
+    {meta.canonical && <link rel="canonical" href={meta.canonical} />}
+    {meta.alternates.map((alternate) => <link rel="alternate" hreflang={alternate.locale} href={alternate.href} />)}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={locale === 'he' ? 'he_IL' : 'en_US'} />
+    {meta.canonical && <meta property="og:url" content={meta.canonical} />}
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <SkipLink locale={locale} />
+    {site.draft && <DraftBanner locale={locale} />}
+    <Header locale={locale} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

@@ -1,0 +1,23 @@
+---
+// "Systems I've built" section: one ProjectCard per system.
+import SectionHeading from '../ui/SectionHeading.astro';
+import ProjectCard from './ProjectCard.astro';
+import type { Project } from '../../lib/projects';
+import { t, type Locale } from '../../i18n/translate';
+
+interface Props {
+  locale: Locale;
+  projects: Project[];
+  number: string;
+}
+
+const { locale, projects, number } = Astro.props;
+const itemNumber = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<section class="section" aria-labelledby="projects">
+  <div class="container">
+    <SectionHeading id="projects" number={number} title={t(locale, 'projects.title')} />
+    {projects.map((project, index) => <ProjectCard locale={locale} project={project} number={itemNumber(index)} />)}
+  </div>
+</section>

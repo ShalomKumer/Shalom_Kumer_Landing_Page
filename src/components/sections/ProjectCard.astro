@@ -1,0 +1,101 @@
+---
+// One system in the list: framed screenshot, summary, and links to the story and the live demo.
+import { Image } from 'astro:assets';
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+import DeviceFrame from '../ui/DeviceFrame.astro';
+import type { Project } from '../../lib/projects';
+import { localizedPath, t, type Locale } from '../../i18n/translate';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+  number: string;
+}
+
+const { locale, project, number } = Astro.props;
+const { title, summary, cover, demoUrl, sample } = project.entry.data;
+const alt = `${t(locale, 'project.screenshotAlt')} ${title}`;
+---
+
+<article class="card reveal">
+  <div class="card__text">
+    <p class="card__number" aria-hidden="true">{number}</p>
+    <h3 class="card__title">{title}</h3>
+    {sample && <Badge tone="warning">{t(locale, 'projects.sample')}</Badge>}
+    <p class="card__summary">{summary}</p>
+    <div class="card__actions">
+      <Button href={localizedPath(locale, `projects/${project.slug}`)} locale={locale} variant="secondary">
+        {t(locale, 'projects.caseStudy')}
+        <span class="sr-only">: {title}</span>
+      </Button>
+      {
+        demoUrl && (
+          <Button href={demoUrl} locale={locale} variant="tertiary" external>
+            {t(locale, 'projects.demo')}
+            <span class="sr-only">: {title}</span>
+          </Button>
+        )
+      }
+    </div>
+  </div>
+  <div class="card__media">
+    {
+      cover ? (
+        <DeviceFrame emptyLabel={t(locale, 'project.noMedia')}>
+          <Image src={cover} alt={alt} widths={[480, 800, 1200]} sizes="(min-width: 64rem) 45vw, 92vw" />
+        </DeviceFrame>
+      ) : (
+        <DeviceFrame emptyLabel={t(locale, 'project.noMedia')} />
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .card {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-7);
+    border-block-start: var(--border);
+  }
+
+  .card__text {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-3);
+  }
+
+  .card__number {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .card__title {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-black);
+    line-height: var(--leading-snug);
+  }
+
+  .card__summary {
+    max-inline-size: var(--measure);
+    color: var(--color-ink-muted);
+  }
+
+  .card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-5);
+    margin-block-start: var(--space-3);
+  }
+
+  @media (min-width: 64rem) {
+    .card {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-8);
+    }
+  }
+</style>

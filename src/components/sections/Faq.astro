@@ -1,0 +1,23 @@
+---
+// Frequently asked questions, as an accordion.
+import Accordion from '../ui/Accordion.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { faq } from '../../data/faq';
+import { t, type Locale } from '../../i18n/translate';
+
+interface Props {
+  locale: Locale;
+  number: string;
+}
+
+const { locale, number } = Astro.props;
+---
+
+<section class="section" aria-labelledby="faq">
+  <div class="container">
+    <SectionHeading id="faq" number={number} title={t(locale, 'faq.title')} />
+    <div class="reveal">
+      <Accordion items={faq[locale]} />
+    </div>
+  </div>
+</section>

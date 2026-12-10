@@ -1,0 +1,48 @@
+---
+// "Nice to meet you" section: short personal text beside the services accordion.
+import Accordion from '../ui/Accordion.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { services } from '../../data/services';
+import { t, type Locale } from '../../i18n/translate';
+
+interface Props {
+  locale: Locale;
+  number: string;
+}
+
+const { locale, number } = Astro.props;
+---
+
+<section class="section" aria-labelledby="about">
+  <div class="container about">
+    <div>
+      <SectionHeading id="about" number={number} title={t(locale, 'about.title')} />
+      <p class="lead">{t(locale, 'about.body')}</p>
+    </div>
+    <div class="reveal">
+      <h3 class="about__subtitle">{t(locale, 'services.title')}</h3>
+      <Accordion items={services[locale]} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .about__subtitle {
+    margin-block-end: var(--space-4);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-regular);
+    color: var(--color-ink-muted);
+  }
+
+  @media (min-width: 64rem) {
+    .about {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-8);
+    }
+  }
+</style>

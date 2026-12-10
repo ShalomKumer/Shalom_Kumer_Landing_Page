@@ -1,0 +1,68 @@
+---
+// Site footer: business details and links to the legal pages.
+import { site } from '../../data/site';
+import { legalSlugs } from '../../lib/legal';
+import { localizedPath, t, type Locale, type TranslationKey } from '../../i18n/translate';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p class="footer__business">
+      © {year}
+      {site.business.legalName[locale]} · {site.business.address[locale]} · {t(locale, 'footer.rights')}
+    </p>
+    <nav aria-label={t(locale, 'footer.legal')}>
+      <ul class="footer__list">
+        {
+          legalSlugs.map((slug) => (
+            <li>
+              <a class="footer__link" href={localizedPath(locale, slug)}>
+                {t(locale, `footer.${slug}` as TranslationKey)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-block-start: var(--border);
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    padding-block: var(--space-5);
+  }
+
+  .footer__list {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-5);
+  }
+
+  .footer__link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--control-height);
+  }
+
+  .footer__link:hover {
+    color: var(--color-accent);
+  }
+</style>

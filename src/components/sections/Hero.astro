@@ -1,0 +1,125 @@
+---
+// Opening block: giant headline on one side, numbered list of systems on the other.
+import Button from '../ui/Button.astro';
+import { getContactChannels } from '../../lib/contact-links';
+import type { Project } from '../../lib/projects';
+import { localizedPath, t, type Locale } from '../../i18n/translate';
+
+interface Props {
+  locale: Locale;
+  projects: Project[];
+}
+
+const { locale, projects } = Astro.props;
+const primaryChannel = getContactChannels(locale)[0];
+const number = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__main">
+      <h1 class="display" id="hero-title">{t(locale, 'hero.title')}<span class="hero__dot">.</span></h1>
+      <p class="lead">{t(locale, 'hero.lead')}</p>
+      <div class="hero__actions">
+        {
+          primaryChannel && (
+            <Button href={primaryChannel.href} locale={locale} external={primaryChannel.external}>
+              {primaryChannel.label}
+            </Button>
+          )
+        }
+        <Button href="#projects" locale={locale} variant="secondary">{t(locale, 'hero.secondary')}</Button>
+      </div>
+    </div>
+    <nav class="hero__index" aria-label={t(locale, 'hero.listLabel')}>
+      <ol>
+        {
+          projects.map((project, index) => (
+            <li class="hero__item">
+              <a class="hero__link" href={localizedPath(locale, `projects/${project.slug}`)}>
+                <span class="hero__number">{number(index)}</span>
+                <span>{project.entry.data.title}</span>
+                <span aria-hidden="true">{t(locale, 'arrow')}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .hero__grid {
+    display: grid;
+  }
+
+  .hero__main {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-7);
+  }
+
+  .hero__dot {
+    color: var(--color-accent);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .hero__index {
+    border-block-start: var(--border);
+  }
+
+  .hero__item {
+    border-block-end: var(--border);
+  }
+
+  .hero__item:last-child {
+    border-block-end: 0;
+  }
+
+  .hero__link {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-snug);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .hero__link:hover {
+    color: var(--color-accent);
+  }
+
+  .hero__number {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-regular);
+    color: var(--color-ink-muted);
+  }
+
+  @media (min-width: 64rem) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    }
+
+    .hero__main {
+      padding-block: var(--space-9);
+      padding-inline-end: var(--space-7);
+      border-inline-end: var(--border);
+    }
+
+    .hero__index {
+      align-self: end;
+      border-block-start: 0;
+      padding-inline-start: var(--space-6);
+    }
+  }
+</style>
