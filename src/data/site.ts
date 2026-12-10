@@ -1,10 +1,12 @@
 import type { Localized } from '../i18n/translate';
 
 // Single source for identity, contact and business details.
-// `draft: true` shows a banner on every page and sets noindex; turn it off only
-// when every sample or draft text on the site has been replaced.
+// `draft: true` sets noindex (hidden from search engines) and shows a "draft" note on
+// the legal pages; turn it off only when every sample or draft text has been replaced.
+// `showDraftBanner` controls the yellow banner at the top of every page.
 export const site = {
   draft: true,
+  showDraftBanner: false,
   monogram: 'SK.',
   name: { he: 'שלום קומער', en: 'Shalom Kumer' } satisfies Localized<string>,
   description: {
