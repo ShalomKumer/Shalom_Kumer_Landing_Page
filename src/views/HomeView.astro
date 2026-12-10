@@ -1,7 +1,6 @@
 ---
 // Home page composition, shared by both languages. Sections are numbered in display order.
 import About from '../components/sections/About.astro';
-import Contact from '../components/sections/Contact.astro';
 import Faq from '../components/sections/Faq.astro';
 import Hero from '../components/sections/Hero.astro';
 import Process from '../components/sections/Process.astro';
@@ -30,5 +29,4 @@ const next = () => String(++counter).padStart(2, '0');
   <Process locale={locale} number={next()} />
   {quotes.length > 0 && <Testimonials locale={locale} number={next()} items={quotes} />}
   <Faq locale={locale} number={next()} />
-  <Contact locale={locale} />
 </BaseLayout>

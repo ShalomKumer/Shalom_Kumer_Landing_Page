@@ -1,0 +1,57 @@
+---
+// Round WhatsApp button fixed to the bottom corner of every page.
+// Renders nothing when no WhatsApp number is configured.
+import Icon from './Icon.astro';
+import { getContactChannels } from '../../lib/contact-links';
+import { t, type Locale } from '../../i18n/translate';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const channel = getContactChannels(locale).find((item) => item.id === 'whatsapp');
+---
+
+{
+  channel && (
+    <a class="floating" href={channel.href} target="_blank" rel="noopener noreferrer">
+      <Icon name="whatsapp" />
+      <span class="sr-only">
+        {channel.label} ({t(locale, 'external')})
+      </span>
+    </a>
+  )
+}
+
+<style>
+  .floating {
+    position: fixed;
+    inset-block-end: var(--space-4);
+    inset-inline-start: var(--space-4);
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    border-radius: 50%;
+    background: var(--color-whatsapp);
+    color: #ffffff;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .floating:hover {
+    background: var(--color-primary);
+  }
+
+  .floating :global(svg) {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+  }
+
+  @media print {
+    .floating {
+      display: none;
+    }
+  }
+</style>

@@ -5,6 +5,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/prose.css';
 import DraftBanner from '../components/layout/DraftBanner.astro';
+import FloatingWhatsapp from '../components/ui/FloatingWhatsapp.astro';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import SkipLink from '../components/layout/SkipLink.astro';
@@ -16,9 +17,11 @@ interface Props {
   locale: Locale;
   title?: string;
   description?: string;
+  /** Heading of the contact footer; defaults to "Let's talk". */
+  contactTitle?: string;
 }
 
-const { locale, title, description = site.description[locale] } = Astro.props;
+const { locale, title, description = site.description[locale], contactTitle } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name[locale]}` : site.name[locale];
 const meta = buildPageMeta(Astro.url.pathname, locale, Astro.site);
 ---
@@ -48,6 +51,7 @@ const meta = buildPageMeta(Astro.url.pathname, locale, Astro.site);
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer locale={locale} />
+    <Footer locale={locale} title={contactTitle} />
+    <FloatingWhatsapp locale={locale} />
   </body>
 </html>

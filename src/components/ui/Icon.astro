@@ -1,0 +1,31 @@
+---
+// Inline decorative SVG icon (Tabler Icons, MIT; licence in /licenses).
+// Always hidden from screen readers: the control that contains it carries the label.
+import brandWhatsapp from '../../assets/icons/brand-whatsapp.svg?raw';
+import calendar from '../../assets/icons/calendar.svg?raw';
+import mail from '../../assets/icons/mail.svg?raw';
+import phone from '../../assets/icons/phone.svg?raw';
+
+const icons = { whatsapp: brandWhatsapp, calendar, email: mail, phone } as const;
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName;
+}
+
+const { name } = Astro.props;
+---
+
+<span class="icon" aria-hidden="true" set:html={icons[name]} />
+
+<style>
+  .icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .icon :global(svg) {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+</style>
