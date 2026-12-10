@@ -1,9 +1,9 @@
 import { defineConfig } from 'astro/config';
 
-// SITE_URL is set at deploy time once the domain is known; canonical and
-// Open Graph URLs are emitted only when it exists.
+// The production domain is the default, so canonical, hreflang and Open Graph URLs
+// are always absolute. Set SITE_URL to override it (for example for a staging domain).
 export default defineConfig({
-  site: process.env.SITE_URL || undefined,
+  site: process.env.SITE_URL || 'https://shalom-kumer-landing-page.com',
   trailingSlash: 'always',
   // No inline <style> blocks, so the CSP can forbid inline styles.
   build: { inlineStylesheets: 'never' },
