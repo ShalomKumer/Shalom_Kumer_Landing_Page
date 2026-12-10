@@ -1,8 +1,8 @@
 import type { Localized } from '../i18n/translate';
 
 // Single source for identity, contact and business details.
-// Every value marked PLACEHOLDER must be replaced before launch (iron rule 7);
-// `draft: true` shows a banner on every page until then.
+// `draft: true` shows a banner on every page and sets noindex; turn it off only
+// when every sample or draft text on the site has been replaced.
 export const site = {
   draft: true,
   monogram: 'SK.',
@@ -12,14 +12,16 @@ export const site = {
     en: 'Custom systems for businesses, organisations and founders: planning, design and development.',
   } satisfies Localized<string>,
   contact: {
-    whatsapp: '972500000000', // PLACEHOLDER - international format, digits only
-    phone: '+972500000000', // PLACEHOLDER
-    phoneDisplay: '050-000-0000', // PLACEHOLDER
-    email: 'name@example.com', // PLACEHOLDER
+    whatsapp: '972584770499', // international format, digits only
+    phone: '+972584770499',
+    phoneDisplay: '058-477-0499',
+    email: 'kumersb@gmail.com',
     calendarUrl: '', // empty hides the "book a meeting" button
   },
+  // No registered business yet: the footer shows the personal name only.
+  // Set `address` here once there is a business address to publish.
   business: {
-    legalName: { he: '[שם העסק]', en: '[Business name]' } satisfies Localized<string>, // PLACEHOLDER
-    address: { he: '[עיר]', en: '[City]' } satisfies Localized<string>, // PLACEHOLDER
+    legalName: { he: 'שלום קומער', en: 'Shalom Kumer' } satisfies Localized<string>,
+    address: undefined as Localized<string> | undefined,
   },
 };
